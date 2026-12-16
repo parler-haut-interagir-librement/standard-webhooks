@@ -134,3 +134,8 @@ What the receiver returns once timestamp and signature verified: public `Webhook
 `WebhookTimestamp $timestamp`, `string $rawBody`, and `envelope(): Envelope`, which decodes the raw body on each
 call. **Only this, never the raw request, is handed to the code that processes the event.** Its constructor is
 public, so tests can build one directly.
+
+It keeps the `?SignatureList $signatures` it was received with. A receiver accepts a signature under any key it
+trusts; when several senders share it, `isSignedByAnyOf(iterable $keys): bool` tells whether one of these keys, those
+of the sender the payload names, signed the delivery. It is `false` for an empty list of keys, and for a delivery
+built without its signatures.

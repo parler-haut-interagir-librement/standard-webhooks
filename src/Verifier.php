@@ -32,7 +32,7 @@ final readonly class Verifier
             throw WebhookRejected::noValidSignature();
         }
 
-        return new VerifiedWebhook($headers->id, $headers->timestamp, $rawBody);
+        return new VerifiedWebhook($headers->id, $headers->timestamp, $rawBody, $headers->signatures);
     }
 
     /**

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=831836cef2a4da53f6560b41e09df780082806558db96171789c954b7cb062e0 -->
+<!-- phil-dev source-sha256=13fe2559b7c4273253466f7e32f9c3a70e5b495a0d9671fcde0358b6e365ae0d -->
 # Référence
 
 Chaque type public de la bibliothèque, par sujet. Tous vivent dans `Phil\StandardWebhooks`, les exceptions dans
@@ -40,7 +40,7 @@ privés derrière des constructeurs nommés, sauf mention contraire.
 | `Keys` | `signing()` et `verification()` : une clé lue par son préfixe. | Implémenté et testé |
 | `HmacSecret` | Secret `whsec_` de 24 à 64 octets, signe et vérifie `v1` : `generate()`, `fromString()`, `toString()`. | Implémenté et testé contre le vecteur `v1` de Standard Webhooks |
 | `Envelope` | Le corps JSON : `type` (obligatoire), `timestamp`, `data`, `audience` ; `fromJson()`, `assertAddressedTo()`. | Implémenté et testé |
-| `VerifiedWebhook` | Une livraison dont l'horodatage et la signature ont été vérifiés : `id`, `timestamp`, `rawBody`, `envelope()` ; constructeur public. | Implémenté et testé |
+| `VerifiedWebhook` | Une livraison dont l'horodatage et la signature ont été vérifiés : `id`, `timestamp`, `rawBody`, `signatures`, `envelope()`, `isSignedByAnyOf()` ; constructeur public. | Implémenté et testé |
 
 ## Déduplication
 

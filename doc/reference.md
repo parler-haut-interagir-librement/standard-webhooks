@@ -39,7 +39,7 @@ named constructors unless noted.
 | `Keys` | `signing()` and `verification()`: a key read by its prefix. | Implemented and tested |
 | `HmacSecret` | `whsec_` secret of 24 to 64 bytes, signs and verifies `v1`: `generate()`, `fromString()`, `toString()`. | Implemented and tested against the Standard Webhooks `v1` vector |
 | `Envelope` | The JSON body: `type` (required), `timestamp`, `data`, `audience`; `fromJson()`, `assertAddressedTo()`. | Implemented and tested |
-| `VerifiedWebhook` | A delivery whose timestamp and signature verified: `id`, `timestamp`, `rawBody`, `envelope()`; public constructor. | Implemented and tested |
+| `VerifiedWebhook` | A delivery whose timestamp and signature verified: `id`, `timestamp`, `rawBody`, `signatures`, `envelope()`, `isSignedByAnyOf()`; public constructor. | Implemented and tested |
 
 ## De-duplication
 

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1f2c5eb91215ad68bdff09790a36800fa2cc9b1bfbfde96194c7021d3ba694d2 -->
+<!-- phil-dev source-sha256=848cc56b8c21db7bb42a921549c0634b76ed056f42538a4b9cd62f65d24af6fb -->
 # Enveloppe et en-têtes
 
 **État : implémenté et testé.** Classes sous `Phil\StandardWebhooks`.
@@ -136,3 +136,8 @@ Ce que retourne le récepteur une fois l'horodatage et la signature vérifiés :
 `WebhookId $id`, `WebhookTimestamp $timestamp`, `string $rawBody`, et `envelope(): Envelope`, qui décode le corps
 brut à chaque appel. **Seul cet objet, jamais la requête brute, est remis au code qui traite l'événement.** Son
 constructeur est public : les tests peuvent en construire un directement.
+
+Il garde la `?SignatureList $signatures` avec laquelle il a été reçu. Un récepteur accepte une signature sous n'importe
+laquelle de ses clés de confiance ; quand plusieurs expéditeurs le partagent, `isSignedByAnyOf(iterable $keys): bool`
+dit si l'une de ces clés, celles de l'expéditeur que nomme la charge utile, a signé la livraison. Elle vaut `false`
+pour une liste de clés vide, et pour une livraison construite sans ses signatures.
